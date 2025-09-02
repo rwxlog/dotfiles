@@ -1,0 +1,10 @@
+#!/bin/sh
+
+#Print the list of packages not required
+pacman -Qtdq
+
+#Proceed to remove
+#pacman -Rns $(pacman -Qtdq)
+
+#Clean pacman cache
+#pacman -Sc

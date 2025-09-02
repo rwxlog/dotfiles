@@ -1,0 +1,27 @@
+# Save all videos under Downloads directory in your home directory
+-o ~/Downloads/%(title)s.%(ext)s
+
+# Download the best mp4 video available, or the best video if no mp4 available
+#-f "bv*[ext=mp4]+ba[ext=m4a]/b[ext=mp4] / bv*+ba/b"
+
+# Download the best mp4 video available
+#-f "bv*[ext=mp4]+ba[ext=m4a]"
+
+# Download the best mp4 video and audio only
+-f "bv[ext=mp4]+ba[ext=m4a]"
+
+# Download mp4 video only
+#-f "bv[ext=mp4]"
+
+# Download m4a audio only
+#-f "ba[ext=m4a]"
+
+# Download the best video with the best extension
+# (For video, mp4 > webm > flv. For audio, m4a > aac > mp3 ...)
+#-S "ext"
+
+# Download the video with largest resolution but no better than 720p
+#-S "res:720,ext"
+
+# Download the video with smallest resolution but no worse than 480p
+#-S "+res:480,ext"
