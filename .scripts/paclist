@@ -1,0 +1,4 @@
+#!/bin/sh
+
+## list explicitely installed packages, extract package name and description and send that to mynotes paclist.md
+pacman -Qqe | expac -Q 'Name: %n  \nDescription: %d  \n' - > paclist.md

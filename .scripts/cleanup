@@ -1,10 +1,40 @@
 #!/bin/sh
 
-#Print the list of packages not required
-pacman -Qtdq
+#----------------------------------------------------
+# Arch Linux Full Cleanup Script (Requires sudo)
+# This script identifies, removes unrequired (orphan)
+# packages, and then cleans the pacman cache.
+#----------------------------------------------------
 
-#Proceed to remove
-#pacman -Rns $(pacman -Qtdq)
+# --- Step 1 & 2: List and Remove Orphan Packages ---
 
-#Clean pacman cache
-#pacman -Sc
+# Get the list of packages installed as dependencies (-d),
+# that are unrequired by any other package (-t), in quiet mode (-q).
+ORPHAN_PACKAGES=$(pacman -Qtdq)
+
+if [ -z "$ORPHAN_PACKAGES" ]; then
+    echo "--- 1. Orphan Package Check ---"
+    echo "No unrequired dependency packages found. System is already tidy."
+else
+    echo "--- 1. Packages Scheduled for Removal (Orphans) ---"
+    # Print the list of packages found
+    echo "$ORPHAN_PACKAGES"
+    
+    echo ""
+    echo "--- 2. Executing Orphan Removal (pacman -Rns) ---"
+    # Execute removal of orphan packages. 
+    # -R: Remove, -n: No .pacsave files, -s: Remove unrequired dependencies of the package being removed.
+    pacman -Rns $ORPHAN_PACKAGES
+fi
+
+
+# --- Step 3: Clean pacman cache afterwards ---
+
+echo ""
+echo "--- 3. Cleaning Pacman Cache (-Sc) ---"
+# Remove all packages from the cache that are no longer installed on the system.
+# '-Sc' is a safer option than '-Scc' (which removes everything).
+pacman -Sc
+
+echo ""
+echo "Cleanup script finished. Run successful."
